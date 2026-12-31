@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PENIS HOUSE | Dota Draft</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+    --gold: #d7ad65;
+    --gold-light: #f5dca5;
+    --bg: #080d0c;
+    --panel: #121b18;
+    --panel2: #1b2923;
+    --border: #435448;
+    --text: #e9e9df;
+    --muted: #9aa89e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 50% 0%, #294338 0%, transparent 52%),
+        #080d0c;
+    font-family: Inter, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 40px 15px 28px;
+    background: linear-gradient(#101b18, #0a100f);
+    border-bottom: 1px solid #80643b;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.logo {
+    font-family: Cinzel, serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    margin: 12px 0;
+    text-shadow: 0 0 25px #c28b3c55;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #aab8ad;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 25px 20px 60px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+.btn {
+    background: linear-gradient(#4b3b25, #211b13);
+    color: var(--gold-light);
+    border: 1px solid #997744;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:hover {
+    filter: brightness(1.3);
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: #19251f;
+    border-color: var(--border);
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.player-card {
+    background: linear-gradient(145deg, #1d2b24, #101715);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    border-radius: 7px;
+    min-width: 0;
+    overflow: hidden;
+    box-shadow: 0 12px 25px #0006;
+    transition: .2s;
+}
+
+.player-card.dragover {
+    border: 2px solid var(--gold-light);
+    background: #23352b;
+}
+
+.player-head {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-name {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    color: var(--gold-light);
+    font-size: 16px;
+}
+
+.count {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.player-slots {
+    padding: 10px;
+    display: grid;
+    gap: 9px;
+    min-height: 145px;
+}
+
+.pick-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px;
+    min-height: 83px;
+    background: #0c1311;
+    border: 1px solid #46594b;
+    border-radius: 5px;
+    cursor: grab;
+}
+
+.pick-card:hover {
+    border-color: var(--gold);
+}
+
+.pick-card img {
+    width: 57px;
+    height: 72px;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 1px solid #997744;
+    border-radius: 3px;
+}
+
+.pick-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pick-info strong {
+    font-size: 12px;
+    display: block;
+}
+
+.pick-info small {
+    color: var(--gold);
+    font-size: 10px;
+}
+
+.remove {
+    background: #542b25;
+    color: white;
+    border: 0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+.remove:hover {
+    background: #843e34;
+}
+
+.empty {
+    color: #78877c;
+    font-size: 12px;
+    text-align: center;
+    padding: 35px 5px;
+}
+
+.section {
+    margin-top: 30px;
+    background: #101916;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.section-title {
+    font-family: Cinzel, serif;
+    color: var(--gold-light);
+    font-size: 23px;
+    margin: 0 0 7px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filters input,
+.filters select {
+    background: #0a100e;
+    color: white;
+    border: 1px solid #46594b;
+    border-radius: 5px;
+    padding: 11px;
+    min-width: 190px;
+    outline: none;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--gold);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    gap: 9px;
+    max-height: 700px;
+    overflow-y: auto;
+    padding: 3px;
+}
+
+.hero-card {
+    position: relative;
+    background: #111a16;
+    border: 1px solid #405145;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: grab;
+    transition: .18s;
+}
+
+.hero-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 0 16px #d5a95835;
+}
+
+.hero-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 18%;
+    background: #192720;
+}
+
+.hero-card span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 7px 3px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-top: 1px solid #39483e;
+}
+
+.image-fallback {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(135deg, #263a30, #101714);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: Cinzel, serif;
+    font-size: 22px;
+}
+
+.footer {
+    text-align: center;
+    color: #758279;
+    margin-top: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+@media(max-width: 1100px) {
+    .team { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media(max-width: 650px) {
+    .team { grid-template-columns: repeat(2, 1fr); }
+    .container { padding: 15px 9px; }
+    .hero-grid { grid-template-columns: repeat(auto-fill, minmax(75px, 1fr)); }
+}
+
+@media(max-width: 400px) {
+    .team { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="eyebrow">DOTA 2 • TEAM DRAFT</div>
+    <h1 class="logo">PENIS HOUSE</h1>
+    <div class="subtitle">FIVE PLAYERS • ONE TEAM</div>
+</header>
+
+<main class="container">
+
+    <div class="toolbar">
+        <div id="status">Загрузка героев...</div>
+        <div>
+            <button class="btn secondary" id="reset">Сбросить пики</button>
+            <button class="btn" id="save">Сохранить состав</button>
+        </div>
+    </div>
+
+    <div class="team" id="team"></div>
+
+    <section class="section">
+        <h2 class="section-title">ВЫБОР ГЕРОЕВ</h2>
+        <div class="hint">
+            Выбери игрока, нажми на героя или перетащи его в карточку игрока.
+        </div>
+
+        <div class="filters">
+            <input id="search" placeholder="Поиск героя...">
+
+            <select id="playerSelect">
+                <option value="0">Арсений</option>
+                <option value="1">Мапала</option>
+                <option value="2">Тарас</option>
+                <option value="3">Костя</option>
+                <option value="4">Кенни</option>
+            </select>
+
+            <select id="attribute">
+                <option value="">Все атрибуты</option>
+                <option value="str">Сила</option>
+                <option value="agi">Ловкость</option>
+                <option value="int">Интеллект</option>
+                <option value="all">Универсальные</option>
+            </select>
+        </div>
+
+        <div class="hero-grid" id="heroes">
+            <div class="empty">Загрузка героев...</div>
+        </div>
+    </section>
+
+    <div class="footer">PENIS HOUSE • DOTA DRAFT • GG WP</div>
+
+</main>
+
+<script>
+const DEFAULT_PLAYERS = [
+    { name: "Арсений", picks: [] },
+    { name: "Мапала", picks: ["Earthshaker", "Tidehunter"] },
+    { name: "Тарас", picks: ["Tinker", "Earthshaker"] },
+    { name: "Костя", picks: ["Ogre Magi", "Spirit Breaker"] },
+    { name: "Кенни", picks: ["Hoodwink"] }
+];
+
+const aliases = {
+    "Earthshaker": "Шейкер",
+    "Tidehunter": "Тайдхантер",
+    "Tinker": "Тинкер",
+    "Ogre Magi": "Огр Маг",
+    "Spirit Breaker": "Баратрум",
+    "Hoodwink": "Белка"
+};
+
+const CDN = "https://cdn.cloudflare.steamstatic.com";
+
+let players = JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+let heroes = [];
+
+const team = document.getElementById("team");
+const heroGrid = document.getElementById("heroes");
+const statusText = document.getElementById("status");
+const playerSelect = document.getElementById("playerSelect");
+
+function showStatus(text) {
+    statusText.textContent = text;
+}
+
+function displayName(hero) {
+    return aliases[hero.localized_name] || hero.localized_name;
+}
+
+function heroSlug(hero) {
+    return String(hero.name || "")
+        .replace(/^npc_dota_hero_/, "")
+        .toLowerCase();
+}
+
+/* Несколько вариантов адресов на случай ошибки CDN */
+function imageUrls(hero) {
+    const slug = heroSlug(hero);
+    const urls = [];
+
+    if (hero.img) {
+        let address = hero.img.replace(/\?$/, "");
+
+        if (!address.startsWith("http")) {
+            address = CDN + (address.startsWith("/") ? "" : "/") + address;
+        }
+
+        urls.push(address);
+    }
+
+    urls.push(
+        `${CDN}/apps/dota2/images/dota_react/heroes/${slug}.png`,
+        `${CDN}/apps/dota2/images/dota_react/heroes/${slug}_full.png`,
+        `${CDN}/apps/dota2/images/heroes/${slug}_vert.jpg`,
+        `https://cdn.dota2.com/apps/dota2/images/heroes/${slug}_vert.jpg`,
+        `https://cdn.dota2.com/apps/dota2/images/heroes/${slug}_full.png`
+    );
+
+    return [...new Set(urls)];
+}
+
+function setHeroImage(img, hero, fallback) {
+    const urls = imageUrls(hero);
+    let index = 0;
+
+    img.onerror = function() {
+        index++;
+
+        if (index < urls.length) {
+            img.src = urls[index];
+        } else {
+            const box = document.createElement("div");
+            box.className = "image-fallback";
+            box.textContent = hero.localized_name.slice(0, 2).toUpperCase();
+            img.replaceWith(box);
+        }
+    };
+
+    if (urls.length) img.src = urls[0];
+}
+
+/* Поиск героя по имени */
+function findHero(name) {
+    return heroes.find(h =>
+        h.localized_name === name || h.name === name
+    );
+}
+
+/* Перерисовка игроков */
+function renderTeam() {
+    team.innerHTML = "";
+
+    players.forEach((player, playerIndex) => {
+        const card = document.createElement("article");
+        card.className = "player-card";
+
+        const head = document.createElement("div");
+        head.className = "player-head";
+
+        const name = document.createElement("div");
+        name.className = "player-name";
+        name.textContent = player.name;
+
+        const count = document.createElement("div");
+        count.className = "count";
+        count.textContent = player.picks.length + " ПИК(А)";
+
+        head.append(name, count);
+
+        const slots = document.createElement("div");
+        slots.className = "player-slots";
+
+        if (player.picks.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty";
+            empty.textContent = "Перетащи сюда героя";
+            slots.append(empty);
+        }
+
+        player.picks.forEach((heroName, pickIndex) => {
+            const hero = findHero(heroName);
+            const pick = document.createElement("div");
+            pick.className = "pick-card";
+            pick.draggable = true;
+
+            pick.addEventListener("dragstart", e => {
+                e.dataTransfer.setData("application/json", JSON.stringify({
+                    type: "pick",
+                    from: playerIndex,
+                    index: pickIndex
+                }));
+            });
+
+            if (hero) {
+                const img = document.createElement("img");
+                img.alt = displayName(hero);
+                setHeroImage(img, hero);
+                pick.append(img);
+            }
+
+            const info = document.createElement("div");
+            info.className = "pick-info";
+
+            const title = document.createElement("strong");
+            title.textContent = aliases[heroName] || hero?.localized_name || heroName;
+
+            const subtitle = document.createElement("small");
+            subtitle.textContent = "PICKED";
+
+            info.append(title, subtitle);
+
+            const remove = document.createElement("button");
+            remove.className = "remove";
+            remove.textContent = "×";
+            remove.title = "Удалить пик";
+
+            remove.onclick = () => {
+                player.picks.splice(pickIndex, 1);
+                renderTeam();
+            };
+
+            pick.append(info, remove);
+            slots.append(pick);
+        });
+
+        card.append(head, slots);
+
+        card.addEventListener("dragover", e => {
+            e.preventDefault();
+            card.classList.add("dragover");
+        });
+
+        card.addEventListener("dragleave", () => {
+            card.classList.remove("dragover");
+        });
+
+        card.addEventListener("drop", e => {
+            e.preventDefault();
+            card.classList.remove("dragover");
+
+            try {
+                const data = JSON.parse(e.dataTransfer.getData("application/json"));
+                if (data.type === "hero") {
+                    addPick(playerIndex, data.name);
+                } else if (data.type === "pick") {
+                    movePick(data.from, data.index, playerIndex);
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        });
+
+        team.append(card);
+    });
+}
+
+/* Добавить героя */
+function addPick(playerIndex, name) {
+    if (players[playerIndex].picks.includes(name)) {
+        showStatus("Этот герой уже есть у игрока.");
+        return;
+    }
+
+    players[playerIndex].picks.push(name);
+    renderTeam();
+    showStatus("Добавлен пик: " + name);
+}
+
+/* Переместить существующий пик другому игроку */
+function movePick(from, index, to) {
+    if (from === to) return;
+
+    const name = players[from].picks[index];
+    if (!name) return;
+
+    if (players[to].picks.includes(name)) {
+        showStatus("У этого игрока уже есть такой герой.");
+        return;
+    }
+
+    players[from].picks.splice(index, 1);
+    players[to].picks.push(name);
+
+    renderTeam();
+    showStatus("Пик перемещён.");
+}
+
+/* Отображение всех героев */
+function renderHeroes() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const attribute = document.getElementById("attribute").value;
+
+    heroGrid.innerHTML = "";
+
+    const filtered = heroes.filter(hero => {
+        const matchesSearch =
+            hero.localized_name.toLowerCase().includes(query) ||
+            hero.name.toLowerCase().includes(query);
+
+        const matchesAttribute =
+            !attribute || hero.primary_attr === attribute;
+
+        return matchesSearch && matchesAttribute;
+    });
+
+    filtered.forEach(hero => {
+        const item = document.createElement("div");
+        item.className = "hero-card";
+        item.draggable = true;
+
+        const img = document.createElement("img");
+        img.alt = hero.localized_name;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        setHeroImage(img, hero);
+
+        const label = document.createElement("span");
+        label.textContent = displayName(hero);
+
+        item.append(img, label);
+
+        item.addEventListener("dragstart", e => {
+            e.dataTransfer.setData("application/json", JSON.stringify({
+                type: "hero",
+                name: hero.localized_name
+            }));
+        });
+
+        item.onclick = () => {
+            addPick(Number(playerSelect.value), hero.localized_name);
+        };
+
+        heroGrid.append(item);
+    });
+
+    showStatus("Героев показано: " + filtered.length + " / " + heroes.length);
+}
+
+/* Загрузка списка героев из нескольких источников */
+async function loadHeroes() {
+    const sources = [
+        "https://raw.githubusercontent.com/odota/dotaconstants/master/build/heroes.json",
+        "https://api.opendota.com/api/heroes"
+    ];
+
+    let data = null;
+
+    for (const url of sources) {
+        try {
+            const response = await fetch(url, { cache: "no-store" });
+
+            if (!response.ok) continue;
+
+            const result = await response.json();
+
+            data = Array.isArray(result)
+                ? result
+                : Object.values(result);
+
+            if (data.length) break;
+
+        } catch (error) {
+            console.log("Источник недоступен:", url);
+        }
+    }
+
+    if (!data || !data.length) {
+        throw new Error("Список героев не загрузился.");
+    }
+
+    heroes = data.filter(h => h && h.name && h.localized_name);
+    heroes.sort((a, b) => a.localized_name.localeCompare(b.localized_name));
+
+    renderTeam();
+    renderHeroes();
+
+    showStatus("Готово! Загружено героев: " + heroes.length);
+}
+
+/* Поиск и фильтры */
+document.getElementById("search").addEventListener("input", renderHeroes);
+document.getElementById("attribute").addEventListener("change", renderHeroes);
+
+/* Сохранение */
+document.getElementById("save").onclick = () => {
+    localStorage.setItem("penisHouseDraft", JSON.stringify(players));
+    showStatus("Состав сохранён ✓");
+};
+
+/* Сброс */
+document.getElementById("reset").onclick = () => {
+    if (!confirm("Сбросить пики до начального состава?")) return;
+
+    players = JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+    localStorage.removeItem("penisHouseDraft");
+
+    renderTeam();
+    showStatus("Начальный состав восстановлен.");
+};
+
+/* Загрузка сохранённого состава */
+function loadSaved() {
+    try {
+        const saved = localStorage.getItem("penisHouseDraft");
+        if (!saved) return;
+
+        const data = JSON.parse(saved);
+
+        data.forEach((player, index) => {
+            if (players[index] && player.name === players[index].name) {
+                players[index].picks = Array.isArray(player.picks)
+                    ? player.picks
+                    : [];
+            }
+        });
+    } catch (error) {
+        console.log("Не удалось прочитать сохранение.");
+    }
+}
+
+loadSaved();
+renderTeam();
+
+loadHeroes().catch(error => {
+    showStatus("Не удалось загрузить героев. Проверь интернет и обнови страницу.");
+    heroGrid.innerHTML =
+        '<div class="empty">Не удалось подключиться к базе героев.</div>';
+});
+</script>
+
+</body>
+</html>
